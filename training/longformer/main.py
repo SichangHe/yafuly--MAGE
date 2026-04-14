@@ -25,7 +25,7 @@ from typing import Optional
 
 import datasets
 import numpy as np
-from datasets import load_dataset, load_metric
+from datasets import load_dataset
 
 import transformers
 from transformers import (
@@ -625,7 +625,7 @@ def main():
 
             # save probability
             out_predprob_file = os.path.join(
-                training_args.output_dir, f"predict_results_probs.csv")
+                training_args.output_dir, "predict_results_probs.csv")
             np.savetxt(out_predprob_file, predictions, delimiter=",")
 
             # save predictions
